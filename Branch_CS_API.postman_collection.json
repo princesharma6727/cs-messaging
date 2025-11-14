@@ -1,0 +1,188 @@
+{
+  "info": {
+    "name": "Branch CS Messaging API",
+    "description": "Complete API collection for Branch Customer Service Messaging Application",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Messages",
+      "item": [
+        {
+          "name": "Get All Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/messages",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "messages"]
+            },
+            "description": "Retrieves all messages from the database, sorted by urgency and timestamp"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Message by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/messages/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "messages", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Message UUID"
+                }
+              ]
+            },
+            "description": "Retrieves a specific message by its ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Create New Message (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"99999\",\n  \"message_body\": \"I urgently need help with my loan disbursement. When will my loan be approved?\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/messages/new",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "messages", "new"]
+            },
+            "description": "Creates a new customer message. Automatically detects urgency and broadcasts to all connected agents in real-time."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Message Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"in_progress\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/messages/:id/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "messages", ":id", "status"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Message UUID"
+                }
+              ]
+            },
+            "description": "Updates the status of a message. Valid statuses: pending, in_progress, responded"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Response to Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"response\": \"Thank you for reaching out. Your loan application is currently under review. We will update you within 24-48 hours.\",\n  \"agent_name\": \"John Doe\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/messages/:id/respond",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "messages", ":id", "respond"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Message UUID"
+                }
+              ]
+            },
+            "description": "Adds an agent response to a message and updates its status to 'responded'"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get Customer Information",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/customers/:userId",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "customers", ":userId"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "208",
+                  "description": "Customer ID"
+                }
+              ]
+            },
+            "description": "Retrieves detailed information about a customer including message count, urgency stats, and response rate"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "health"]
+        },
+        "description": "Health check endpoint to verify server is running"
+      },
+      "response": []
+    }
+  ]
+}
+
+
